@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>읽는 법 | 배우가 되고 싶었는데 정작 배우는 건 모델이었다</title>
+  <meta name="author" content="Jaeheon Jung">
+  <meta name="description" content="혈압을 두 번씩 잰 환자 두 명의 예시로 불규칙 시계열 논문을 읽는 방법.">
+  <link rel="canonical" href="https://heonyus.github.io/about/">
+  <link rel="alternate" type="application/rss+xml" title="배우가 되고 싶었는데 정작 배우는 건 모델이었다" href="/feed.xml">
+  <link rel="icon" type="image/svg+xml" href="/mark.svg">
+  <link rel="stylesheet" href="/font/index.css">
+  
+  <link rel="stylesheet" href="/read.css">
+</head>
+<body>
+  <a href="#main" class="skip">본문으로 건너뛰기</a>
+  <header class="masthead grid">
+    <a class="nameplate" href="/">배우가 되고 싶었는데 정작 배우는 건 모델이었다</a>
+    <div class="menu">
+      <nav aria-label="주요 메뉴">
+        <a href="/">리뷰</a>
+        <a href="/cv/" lang="en">About</a>
+      </nav>
+      
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <article class="grid">
+      <div class="column">
+        <h1>예시 하나로 논문 읽기</h1>
+        <div class="prose after-title">
+          <p>논문을 읽을 때는 예시 하나를 정하고, 입력부터 예측까지 따라가 봅니다. 불규칙 시계열을 다룬 논문이라면 두 환자의 혈압 기록으로 시작합니다.</p>
+          <p>두 환자 모두 혈압을 두 번 쟀고, 처음엔 120, 다음엔 110이 나왔습니다. 측정 시각만 다릅니다. 관찰을 시작한 지 6시간째, 두 사람의 혈압을 예측해 봅시다.</p>
+          <figure class="timeline"><svg viewBox="0 0 420 164" role="img" aria-label="환자 A는 1시간과 5시간에, 환자 B는 0시간과 1시간에 혈압을 쟀다. 예측 시점은 둘 다 6시간이다.">
+  <g class="axis"><path d="M50 58H362M50 118H362"/><path class="query" d="M362 22V134"/></g>
+  <g class="seen"><path d="M102 40V58M310 40V58M50 100V118M102 100V118"/></g>
+  <g class="gap"><path d="M313 70H359M105 130H359"/></g>
+  <g class="words">
+    <text x="14" y="58">A</text><text x="14" y="118">B</text>
+    <text x="102" y="32" text-anchor="middle">120</text><text x="310" y="32" text-anchor="middle">110</text>
+    <text x="50" y="92" text-anchor="middle">120</text><text x="102" y="92" text-anchor="middle">110</text>
+    <text x="336" y="86" text-anchor="middle">1시간</text><text x="232" y="148" text-anchor="middle">5시간</text>
+    <text x="362" y="14" text-anchor="middle">예측 시점</text>
+  </g>
+</svg><figcaption>빨간 선은 혈압을 잰 시각입니다. 마지막으로 잰 뒤 A는 1시간, B는 5시간이 지났습니다. 숫자는 설명을 위해 만들었습니다.</figcaption></figure>
+          <h2>모델이 두 환자를 구별할 수 있을까?</h2>
+          <p>혈압과 측정 횟수만 보면 모델은 A와 B를 구별할 수 없습니다. 모델은 두 사람에게 같은 답을 낼 수밖에 없습니다.</p>
+          <p>그래서 방법을 읽을 때는 관측 시각이 모델의 어디로 들어가는지부터 찾습니다. A의 마지막 값은 1시간 전 것이고 B의 마지막 값은 5시간 전 것입니다. 이 차이가 어떤 계산을 거쳐 예측을 바꾸는지 따라가 봅니다.</p>
+          <h2>실험에서 그 차이를 확인했을까?</h2>
+          <p>저자가 오래된 관측도 잘 다룬다고 말한다면 평균 오차 하나로는 알기 어렵습니다. 대부분이 A처럼 최근에 혈압을 쟀다면 B의 예측 오차가 커도 전체 평균은 낮게 나올 수 있습니다.</p>
+          <p>마지막 관측이 오래된 환자만 따로 모은 결과가 있는지, 비교한 모델에도 관측 시각을 똑같이 주었는지 봅니다.</p>
+          <h2>다른 병원에서도 맞을까?</h2>
+          <p>B의 혈압을 한동안 재지 않은 데에는 이유가 있을 수 있습니다. 상태가 안정적이어서 덜 쟀을 수도 있고, 검사를 받으러 자리를 비웠을 수도 있습니다.</p>
+          <p>병원마다 검사 주기가 다르면 같은 모델도 예측 결과가 달라질 수 있습니다. 한 병원의 자료로만 실험했다면, 다른 병원에서도 잘 맞는지는 아직 모릅니다.</p>
+        </div>
+      </div>
+    </article></main>
+  <footer class="colophon grid">
+    <span>Jaeheon Jung</span>
+    <div><a href="/about/" aria-current="page">읽는 법</a> <a href="https://github.com/heonyus" rel="author">GitHub</a> <a href="/feed.xml">RSS</a></div>
+  </footer>
+  
+</body>
+</html>
